@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>GameHub — игровой портал</title>
+    <!-- Google Fonts + иконки -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        /* КРАСНАЯ ТЕМА (тёмная по умолчанию) */
+        :root {
+            --bg-primary: #0a0a0c;
+            --bg-secondary: #141416;
+            --text-primary: #ededed;
+            --text-secondary: #a0a0b0;
+            --accent: #ff3366;
+            --accent-dark: #cc0033;
+            --accent-glow: rgba(255, 51, 102, 0.2);
+            --card-bg: #1a1a1f;
+            --border: #2a2a30;
+            --header-bg: rgba(10, 10, 12, 0.95);
+            --input-bg: #1e1e24;
+            --hover-red: #ff1a4f;
+        }
+
+        /* СВЕТЛАЯ ТЕМА (тоже с красным акцентом) */
+        body.light {
+            --bg-primary: #fff5f5;
+            --bg-secondary: #ffe0e0;
+            --text-primary: #2d1a2d;
+            --text-secondary: #5a3a5a;
+            --accent: #d43f1f;
+            --accent-dark: #a62e10;
+            --accent-glow: rgba(212, 63, 31, 0.1);
+            --card-bg: #ffffff;
+            --border: #e0b0b0;
+            --header-bg: rgba(255, 245, 245, 0.95);
+            --input-bg: #fff0f0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* header */
+        header {
+            background: var(--header-bg);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid var(--accent);
+            padding: 16px 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--accent);
+            text-shadow: 0 0 8px var(--accent-glow);
+        }
+
+        nav {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .theme-toggle {
+            background: var(--bg-secondary);
+            border: 1px solid var(--accent);
+            border-radius: 40px;
+            padding: 8px 18px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* hero */
+        .hero {
+            padding: 80px 0;
+            text-align: center;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            border-bottom: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 i {
+            color: var(--accent);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 32px;
+            color: var(--text-secondary);
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 700;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px var(--accent-glow);
+            background: var(--accent-dark);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-outline:hover {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 4px 15px var(--accent-glow);
+        }
+
+        /* games grid */
+        .section-title {
+            font-size: 2rem;
+            margin: 48px 0 32px 0;
+            border-left: 5px solid var(--accent);
+            padding-left: 20px;
+        }
+
+        .section-title i {
+            color: var(--accent);
+            margin-right: 10px;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 32px;
+            margin-bottom: 48px;
+        }
+
+        .game-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+        }
+
+        .game-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 25px -12px rgba(255, 51, 102, 0.3);
+            border-color: var(--accent);
+        }
+
+        .game-img {
+            width: 100%;
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .game-info {
+            padding: 20px;
+        }
+
+        .game-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .game-meta {
+            display: flex;
+            justify-content: space-between;
+            margin: 12px 0;
+            font-size: 0.85rem;
+            color: var(--accent);
+        }
+
+        .rating {
+            background: var(--bg-primary);
+            padding: 4px 8px;
+            border-radius: 20px;
+        }
+
+        .game-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 8px;
+        }
+
+        /* feedback form */
+        .feedback {
+            background: var(--bg-secondary);
+            border-radius: 28px;
+            padding: 40px;
+            margin: 60px 0;
+            border: 1px solid var(--accent);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 14px 18px;
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            font-size: 1rem;
+            color: var(--text-primary);
+            font-family: inherit;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px var(--accent-glow);
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .error-msg {
+            color: #ff4444;
+            font-size: 0.8rem;
+            margin-top: 5px;
+            display: block;
+        }
+
+        footer {
+            text-align: center;
+            padding: 32px 0;
+            border-top: 1px solid var(--accent);
+            margin-top: 40px;
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .header-content { flex-direction: column; }
+            .container { padding: 0 16px; }
+            .section-title { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-content">
+        <div class="logo">🎮 <span>GameHub</span></div>
+        <nav>
+            <a href="#">Главная</a>
+            <a href="#">Игры</a>
+            <a href="#">Новости</a>
+            <a href="#">Обзоры</a>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i> <span>Тёмная тема</span>
+            </button>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="container">
+            <h1><i class="fas fa-gamepad"></i> GameHub</h1>
+            <p>Актуальные серверы, патчи, киберспорт. Всё для настоящих геймеров.</p>
+            <a href="#games" class="btn">🔥 Смотреть подборку 🔥</a>
+        </div>
+    </section>
+
+    <div class="container" id="games">
+        <h2 class="section-title"><i class="fas fa-fire"></i> Топ проектов</h2>
+        <div class="games-grid" id="gamesGrid">
+            <!-- карточки подгрузятся через JS -->
+        </div>
+        <div style="text-align: center; margin-bottom: 40px;">
+            <button id="loadMoreBtn" class="btn btn-outline"><i class="fas fa-plus-circle"></i> Показать ещё</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="feedback">
+            <h3 style="font-size: 1.8rem; margin-bottom: 20px;">📬 Обратная связь</h3>
+            <p>Напиши нам — какой игре нужен обзор? Или просто оставь свой фидбек.</p>
+            <form id="feedbackForm">
+                <div class="form-group">
+                    <input type="text" id="name" placeholder="Ваш никнейм" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="email" placeholder="Email (для ответа)" required>
+                    <span class="error-msg" id="emailError"></span>
+                </div>
+                <div class="form-group">
+                    <textarea rows="3" id="message" placeholder="Ваше сообщение..." required></textarea>
+                </div>
+                <button type="submit" class="btn">Отправить →</button>
+            </form>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <p>© 2026 GameHub — всё для геймеров. 🔴</p>
+    </div>
+</footer>
+
+<script>
+    // ----- ИГРЫ: RUST, CS2, DOTA 2, GTA 5 RP MAJESTIK -----
+    const initialGames = [
+        {
+            title: "Rust",
+            genre: "Survival / Multiplayer",
+            rating: "8.9 ★",
+            img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/252490/header.jpg",
+            desc: "Хардкорное выживание, рейды, постройка баз. Не доверяй никому!"
+        },
+        {
+            title: "Counter-Strike 2",
+            genre: "Tactical Shooter",
+            rating: "9.2 ★",
+            img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/730/header.jpg",
+            desc: "Легендарный тактический шутер на движке Source 2. Новые дымки и физика."
+        },
+        {
+            title: "Dota 2",
+            genre: "MOBA / Strategy",
+            rating: "9.0 ★",
+            img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/570/header.jpg",
+            desc: "Главная MOBA планеты. Сотни героев, турниры на миллионы долларов."
+        },
+        {
+            title: "GTA 5 RP | MAJESTIK",
+            genre: "RolePlay / Online",
+            rating: "9.4 ★",
+            img: "https://image.api.playstation.com/vulcan/ap/rnd/202203/2212/7c3f5e8a9b2c4d6e8f0a1b2c3d4e5f6g.png",
+            desc: "Лучший RP-проект по GTA 5. Реальные истории, экономика, работа и криминал."
+        }
+    ];
+
+    // Дополнительные игры для кнопки "Показать ещё"
+    const extraGames = [
+        {
+            title: "Rust | Facepunch X",
+            genre: "Survival / Hardcore",
+            rating: "9.1 ★",
+            img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/252490/header.jpg",
+            desc: "Новый сезон: обновлённые рейды и крафт. Забери свой лут!"
+        },
+        {
+            title: "CS 2 | Premier Mode",
+            genre: "Competitive",
+            rating: "9.3 ★",
+            img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/730/header.jpg",
+            desc: "Рейтинговые матчи MR12. Покажи свой скилл в новом сезоне."
+        }
+    ];
+
+    let currentGames = [...initialGames];
+
+    function renderGames() {
+        const grid = document.getElementById('gamesGrid');
+        if (!grid) return;
+        grid.innerHTML = '';
+        currentGames.forEach(game => {
+            const card = document.createElement('div');
+            card.className = 'game-card';
+            card.innerHTML = `
+                <div class="game-img" style="background-image: url('${game.img}'); background-size: cover; background-position: center;"></div>
+                <div class="game-info">
+                    <div class="game-title">${game.title}</div>
+                    <div class="game-meta">
+                        <span>🎮 ${game.genre}</span>
+                        <span class="rating">⭐ ${game.rating}</span>
+                    </div>
+                    <div class="game-desc">${game.desc}</div>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    function addExtraGames() {
+        const newGames = extraGames.filter(extra => !currentGames.some(exist => exist.title === extra.title));
+        if (newGames.length === 0) {
+            alert('Все дополнительные игры уже загружены!');
+            return;
+        }
+        currentGames.push(...newGames);
+        renderGames();
+
+        const allExtrasAdded = extraGames.every(extra => currentGames.some(exist => exist.title === extra.title));
+        if (allExtrasAdded && extraGames.length > 0) {
+            const loadBtn = document.getElementById('loadMoreBtn');
+            loadBtn.innerHTML = '<i class="fas fa-check-circle"></i> Всё загружено!';
+            loadBtn.disabled = true;
+            loadBtn.style.opacity = '0.6';
+        }
+    }
+
+    // ----- ТЕМА с localStorage -----
+    const themeToggleBtn = document.getElementById('themeToggle');
+    function initTheme() {
+        const savedTheme = localStorage.getItem('gamehub-theme');
+        if (savedTheme === 'light') {
+            document.body.classList.add('light');
+            updateThemeButtonText(true);
+        } else {
+            document.body.classList.remove('light');
+            updateThemeButtonText(false);
+        }
+    }
+
+    function updateThemeButtonText(isLight) {
+        if (themeToggleBtn) {
+            if (isLight) {
+                themeToggleBtn.innerHTML = '<i class="fas fa-sun"></i> <span>Светлая тема</span>';
+            } else {
+                themeToggleBtn.innerHTML = '<i class="fas fa-moon"></i> <span>Тёмная тема</span>';
+            }
+        }
+    }
+
+    function toggleTheme() {
+        const isLight = document.body.classList.toggle('light');
+        localStorage.setItem('gamehub-theme', isLight ? 'light' : 'dark');
+        updateThemeButtonText(isLight);
+    }
+
+    if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', toggleTheme);
+    }
+
+    // ----- ФОРМА с валидацией email + console.log -----
+    const form = document.getElementById('feedbackForm');
+    const emailInput = document.getElementById('email');
+    const emailErrorSpan = document.getElementById('emailError');
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let isValid = true;
+        const email = emailInput.value.trim();
+        const name = document.getElementById('name').value.trim();
+        const message = document.getElementById('message').value.trim();
+
+        const emailPattern = /^[^\s@]+@([^\s@]+\.)+[^\s@]+$/;
+        if (!emailPattern.test(email)) {
+            emailErrorSpan.textContent = '❌ Введите корректный email (например, nick@gamehub.com)';
+            isValid = false;
+        } else {
+            emailErrorSpan.textContent = '';
+        }
+
+        if (!name) {
+            alert('Введите ваш никнейм!');
+            isValid = false;
+        }
+        if (!message) {
+            alert('Напишите сообщение!');
+            isValid = false;
+        }
+
+        if (isValid) {
+            console.log('🎮 ДАННЫЕ ИЗ ФОРМЫ (GameHub) 🎮');
+            console.log(`Никнейм: ${name}`);
+            console.log(`Email: ${email}`);
+            console.log(`Сообщение: ${message}`);
+            alert('Сообщение отправлено! Спасибо (смотри консоль F12)');
+            form.reset();
+        }
+    });
+
+    // СТАРТ
+    renderGames();
+    initTheme();
+
+    const loadBtn = document.getElementById('loadMoreBtn');
+    if (loadBtn) {
+        loadBtn.addEventListener('click', addExtraGames);
+    }
+</script>
+</body>
+</html>
